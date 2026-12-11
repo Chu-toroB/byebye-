@@ -11,57 +11,298 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
-    min-height: 100vh;
-    background: #000000;
+    min-height: 100%;
+    background: #000;
     color: white;
     font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    overflow-x: hidden;
 }
 
-.container {
+/* AGGRESSIVE INFERNO */
+
+.fire {
+    position: fixed;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    max-width: 650px;
-    padding: 30px;
+    height: 15vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: height 3s linear;
+
+    background: linear-gradient(
+        to top,
+        rgba(255, 35, 0, 0.75),
+        rgba(180, 10, 0, 0.45) 35%,
+        rgba(90, 0, 0, 0.15) 70%,
+        transparent
+    );
+
+    filter: saturate(1.8) contrast(1.3);
+}
+
+.flame {
+    position: absolute;
+    bottom: -20%;
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+
+    border-radius:
+        45% 55% 20% 20% /
+        90% 90% 10% 10%;
+
+    background: radial-gradient(
+        ellipse at 50% 95%,
+        #ffffff 0%,
+        #fff49a 10%,
+        #ffbd00 25%,
+        #ff5100 48%,
+        #e00000 65%,
+        rgba(70, 0, 0, 0) 85%
+    );
+
+    filter: blur(5px);
+    transform-origin: bottom center;
+
+    animation:
+        inferno var(--d)
+        ease-in-out infinite alternate;
+
+    opacity: 0.95;
+    mix-blend-mode: screen;
+}
+
+.flame:nth-child(2n) {
+    filter: blur(10px);
+    opacity: 0.8;
+}
+
+.flame:nth-child(3n) {
+    background: radial-gradient(
+        ellipse at 50% 90%,
+        #fff7b0,
+        #ff8c00 30%,
+        #ff1500 55%,
+        transparent 85%
+    );
+}
+
+.flame:nth-child(5n) {
+    filter: blur(3px);
+    opacity: 1;
+}
+
+@keyframes inferno {
+    0% {
+        transform:
+            translateY(10%)
+            scaleX(0.65)
+            scaleY(0.85)
+            rotate(-12deg);
+    }
+
+    25% {
+        transform:
+            translateY(-8%)
+            scaleX(1.2)
+            scaleY(1.15)
+            rotate(9deg);
+    }
+
+    50% {
+        transform:
+            translateY(-20%)
+            scaleX(0.8)
+            scaleY(1.35)
+            rotate(-8deg);
+    }
+
+    75% {
+        transform:
+            translateY(-12%)
+            scaleX(1.4)
+            scaleY(1.1)
+            rotate(14deg);
+    }
+
+    100% {
+        transform:
+            translateY(-30%)
+            scaleX(0.7)
+            scaleY(1.5)
+            rotate(-15deg);
+    }
+}
+
+/* FLYING EMBERS */
+
+.ember {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+
+    background: #ffcc33;
+
+    box-shadow:
+        0 0 8px #ff6600,
+        0 0 16px #ff2200;
+
+    animation:
+        emberRise var(--duration)
+        linear infinite;
+
+    animation-delay: var(--delay);
+}
+
+@keyframes emberRise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            translateX(60px);
+
+        opacity: 0;
+    }
+}
+
+/* FLOATING SKULLS */
+
+.skull {
+    position: absolute;
+    bottom: -80px;
+    left: var(--x);
+
+    font-size: var(--size);
+    opacity: 0;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 8px #ff4500)
+        drop-shadow(0 0 18px #ff0000);
+
+    animation:
+        skullRise var(--duration)
+        linear infinite;
+
+    animation-delay: var(--delay);
+}
+
+@keyframes skullRise {
+    0% {
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(-20deg)
+            scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    40% {
+        transform:
+            translateY(-35vh)
+            translateX(35px)
+            rotate(15deg)
+            scale(1.1);
+        opacity: 1;
+    }
+
+    70% {
+        transform:
+            translateY(-65vh)
+            translateX(-40px)
+            rotate(-15deg)
+            scale(1.3);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            translateX(60px)
+            rotate(30deg)
+            scale(0.7);
+        opacity: 0;
+    }
+}
+
+/* COUNTDOWN */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 92%;
+    max-width: 640px;
+    padding: 36px 18px;
+
+    text-align: center;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 22px;
 }
 
 .subtitle {
     color: #fda4af;
-    font-size: 14px;
     letter-spacing: 4px;
+    font-size: 13px;
     font-weight: bold;
 }
 
 h1 {
-    font-size: clamp(26px, 6vw, 42px);
-    margin: 20px 0 30px;
+    font-size: clamp(24px, 5vw, 39px);
+    margin: 18px 0 25px;
 }
 
 .timer {
-    font-size: clamp(40px, 10vw, 75px);
-    font-weight: bold;
     color: #fb7185;
+    font-size: clamp(40px, 10vw, 72px);
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
 }
 
 .timer-label {
     font-size: 12px;
     letter-spacing: 3px;
-    color: #aaaaaa;
-    margin-top: 10px;
+    color: #bbb;
+    margin-top: 7px;
 }
 
+/* PROGRESS BAR */
+
 .progress-container {
-    width: 100%;
     height: 12px;
-    background: #333333;
+    background: #333;
     border-radius: 20px;
-    margin-top: 30px;
     overflow: hidden;
+    margin: 28px 0 9px;
 }
 
 .progress-bar {
@@ -70,7 +311,7 @@ h1 {
     background: linear-gradient(
         90deg,
         #fb7185,
-        #fbbf24
+        #ffb12a
     );
     transition: width 1s linear;
 }
@@ -78,35 +319,53 @@ h1 {
 .time-info {
     display: flex;
     justify-content: space-between;
-    margin-top: 12px;
-    color: #aaaaaa;
+    color: #bbb;
     font-size: 14px;
 }
 
+/* CAT GIF */
+
 .cat-gif {
-    width: 100%;
-    max-width: 420px;
-    margin: 30px auto;
     display: block;
+    width: 100%;
+    max-width: 340px;
+    max-height: 260px;
+    object-fit: contain;
+    margin: 24px auto;
     border-radius: 12px;
+}
+
+.cat-gif[hidden] {
+    display: none;
 }
 
 .status {
     font-size: 20px;
     font-weight: bold;
-    margin-top: 20px;
+    margin: 18px 0;
 }
 
 .date {
+    color: #aaa;
     font-size: 13px;
-    color: #888888;
-    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flame, .ember, .skull {
+        animation: none;
+    }
 }
 
 </style>
 </head>
 
 <body>
+
+<!-- INFERNO -->
+
+<div class="fire" id="fire"></div>
+
+<!-- COUNTDOWN -->
 
 <div class="container">
 
@@ -119,7 +378,7 @@ h1 {
     </h1>
 
     <div class="timer" id="timer">
-        00:00:00
+        Loading...
     </div>
 
     <div class="timer-label">
@@ -129,75 +388,239 @@ h1 {
     <div class="progress-container">
         <div class="progress-bar" id="progress"></div>
     </div>
-<div class="time-info">
-    <span>Sent 09:17</span>
-    <span>Freedom 17:00</span>
-</div>
 
-<img
-    class="cat-gif"
-    src="giphy.gif"
-    alt="Cat reaction GIF"
->
+    <div class="time-info">
+        <span>Sent 09:17</span>
+        <span>Freedom 17:00</span>
+    </div>
 
-<div class="status" id="status">
-    ⏳ Counting down to freedom...
-</div>
+    <img
+        class="cat-gif"
+        src="giphy.gif"
+        alt="Cat reaction"
+        onerror="this.hidden=true"
+    >
 
-<div class="date">
-    Friday 11 December 2026 · UK Time
-</div>
+    <div class="status" id="status">
+        ⏳ Counting down to freedom...
+    </div>
+
+    <div class="date">
+        Friday 11 December 2026 · UK Time
+    </div>
 
 </div>
 
 <script>
-const startTime = new Date("2026-12-11T09:17:00Z");
-const endTime = new Date("2026-12-11T17:00:00Z");
+
+// COUNTDOWN TIMES
+
+const startTime = new Date(
+    "2026-12-11T09:17:00Z"
+).getTime();
+
+const endTime = new Date(
+    "2026-12-11T17:00:00Z"
+).getTime();
 
 const timer = document.getElementById("timer");
 const progress = document.getElementById("progress");
 const status = document.getElementById("status");
+const fire = document.getElementById("fire");
 
-function updateTimer() {
-    const now = new Date();
-    const remaining = Math.max(
-        0,
-        endTime.getTime() - now.getTime()
+
+// CREATE AGGRESSIVE FLAMES
+
+for (let i = 0; i < 80; i++) {
+
+    const flame = document.createElement("span");
+
+    flame.className = "flame";
+
+    flame.style.setProperty(
+        "--x",
+        (i * 1.4 - 5) + "%"
     );
 
-    const hours = Math.floor(remaining / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
+    flame.style.setProperty(
+        "--w",
+        (8 + (i * 7 % 12)) + "%"
+    );
+
+    flame.style.setProperty(
+        "--h",
+        (90 + (i * 17 % 90)) + "%"
+    );
+
+    flame.style.setProperty(
+        "--d",
+        (0.4 + (i * 13 % 12) / 10) + "s"
+    );
+
+    flame.style.animationDelay =
+        -(i * 0.31) + "s";
+
+    fire.appendChild(flame);
+}
+
+
+// CREATE FLYING EMBERS
+
+for (let i = 0; i < 70; i++) {
+
+    const ember = document.createElement("span");
+
+    ember.className = "ember";
+
+    ember.style.left =
+        Math.random() * 100 + "%";
+
+    ember.style.setProperty(
+        "--duration",
+        (2 + Math.random() * 4) + "s"
+    );
+
+    ember.style.setProperty(
+        "--delay",
+        -(Math.random() * 6) + "s"
+    );
+
+    fire.appendChild(ember);
+}
+
+
+// CREATE FLOATING SKULLS
+
+const skulls = [];
+
+for (let i = 0; i < 25; i++) {
+
+    const skull = document.createElement("span");
+
+    skull.className = "skull";
+
+    skull.textContent = "💀";
+
+    skull.style.setProperty(
+        "--x",
+        Math.random() * 100 + "%"
+    );
+
+    skull.style.setProperty(
+        "--size",
+        (25 + Math.random() * 55) + "px"
+    );
+
+    skull.style.setProperty(
+        "--duration",
+        (5 + Math.random() * 7) + "s"
+    );
+
+    skull.style.setProperty(
+        "--delay",
+        -(Math.random() * 12) + "s"
+    );
+
+    fire.appendChild(skull);
+    skulls.push(skull);
+}
+
+
+// UPDATE COUNTDOWN
+
+function updateTimer() {
+
+    const now = Date.now();
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((endTime - now) / 1000)
+    );
+
+    const hours = Math.floor(
+        remaining / 3600
+    );
+
+    const minutes = Math.floor(
+        (remaining % 3600) / 60
+    );
+
+    const seconds = remaining % 60;
 
     timer.textContent =
         String(hours).padStart(2, "0") + ":" +
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
 
-    const total = endTime - startTime;
-    const elapsed = now - startTime;
 
-    const percentage = Math.min(
-        100,
-        Math.max(0, (elapsed / total) * 100)
+    // CALCULATE PROGRESS
+
+    const elapsed = now - startTime;
+    const total = endTime - startTime;
+
+    const fraction = Math.max(
+        0,
+        Math.min(1, elapsed / total)
     );
 
-    progress.style.width = percentage + "%";
+    progress.style.width =
+        (fraction * 100) + "%";
 
-    if (remaining === 0) {
+
+    // FLAMES RISE WITH ELAPSED TIME
+
+    const flameHeight = 15 + fraction * 85;
+
+    fire.style.height = flameHeight + "vh";
+
+
+    // SKULLS INCREASE TOWARDS 17:00
+
+    const activeSkulls = Math.floor(
+        5 + fraction * 20
+    );
+
+    skulls.forEach((skull, index) => {
+
+        skull.style.display =
+            index < activeSkulls
+            ? "block"
+            : "none";
+
+    });
+
+
+    // COMPLETION
+
+    if (now >= endTime) {
+
         timer.style.color = "#4ade80";
+
         status.textContent =
             "🎉 POLISH BYE BYE TIME! FREEDOM! 🎉";
-    } else {
+
+    } else if (now < startTime) {
+
         status.textContent =
-            "⏳ Counting down to freedom...";
+            "⏳ Countdown begins at 09:17";
+
+    } else {
+
+        status.textContent =
+            "🔥 The inferno is rising... 💀";
+
     }
+
 }
 
+
+// START COUNTDOWN
+
 updateTimer();
+
 setInterval(updateTimer, 1000);
+
 </script>
 
 </body>
 </html>
- 
